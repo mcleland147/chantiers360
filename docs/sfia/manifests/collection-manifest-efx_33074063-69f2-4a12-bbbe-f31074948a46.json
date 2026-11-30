@@ -1,0 +1,60 @@
+{
+  "schema": "sfia.cursor.collection-manifest",
+  "version": 1,
+  "attemptId": "efx_33074063-69f2-4a12-bbbe-f31074948a46",
+  "contractId": "tctr_a2196875-7488-49d6-afb3-479224197300",
+  "entries": [
+    {
+      "kind": "markdown",
+      "role": "qualification_note",
+      "attemptId": "efx_33074063-69f2-4a12-bbbe-f31074948a46",
+      "repository": "https://github.com/mcleland147/chantiers360.git",
+      "branch": "sfia/c5-qualification-realisiation-gouvernee-efx_33074063",
+      "commit": "7b1f2281352bad34eb195054d9a6fd5c88e7d929",
+      "path": "docs/sfia/c5-note-qualification-realisiation-gouvernee.md",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": "f78478fbc8f023e57d967fd3ce21491525ecfad96d22f37f818825db3d7b08aa",
+      "absenceReason": null
+    },
+    {
+      "kind": "markdown",
+      "role": "review_handoff",
+      "attemptId": "efx_33074063-69f2-4a12-bbbe-f31074948a46",
+      "repository": "https://github.com/mcleland147/chantiers360.git",
+      "branch": "sfia/c5-qualification-realisiation-gouvernee-efx_33074063",
+      "commit": "7b1f2281352bad34eb195054d9a6fd5c88e7d929",
+      "path": "docs/sfia/handoffs/review-handoff-efx_33074063-69f2-4a12-bbbe-f31074948a46.md",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": "048146f10f2bc026823bc061622d8be26f2d1426722c2c22b902490556f4c8e9",
+      "absenceReason": null
+    },
+    {
+      "kind": "json",
+      "role": "collection_manifest",
+      "attemptId": "efx_33074063-69f2-4a12-bbbe-f31074948a46",
+      "repository": "https://github.com/mcleland147/chantiers360.git",
+      "branch": "sfia/c5-qualification-realisiation-gouvernee-efx_33074063",
+      "commit": null,
+      "path": "docs/sfia/manifests/collection-manifest-efx_33074063-69f2-4a12-bbbe-f31074948a46.json",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": null,
+      "absenceReason": "Le manifeste ne cite pas le SHA du commit qui le contient (règle sfia.cursor.collection-manifest v1)."
+    },
+    {
+      "kind": "json",
+      "role": "sdk_report",
+      "attemptId": "efx_33074063-69f2-4a12-bbbe-f31074948a46",
+      "repository": null,
+      "branch": null,
+      "commit": null,
+      "path": null,
+      "nativeRef": "sfia.cursor.sdk-report:v1:response-finale-cursor",
+      "availability": "available",
+      "contentFingerprint": null,
+      "absenceReason": null
+    }
+  ]
+}
