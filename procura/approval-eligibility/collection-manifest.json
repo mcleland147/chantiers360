@@ -1,0 +1,75 @@
+{
+  "schema": "sfia.cursor.collection-manifest",
+  "version": 1,
+  "attemptId": "efx_4b0c0345-6836-48a7-97f0-b7842a306b76",
+  "repository": "https://github.com/mcleland147/chantiers360",
+  "branch": "procura/approval-eligibility-v1",
+  "workSha": "d6c0287fbd433fe82faf53ea1a794a8831eaedb2",
+  "entries": [
+    {
+      "kind": "source",
+      "role": "approval-eligibility-core",
+      "attemptId": "efx_4b0c0345-6836-48a7-97f0-b7842a306b76",
+      "repository": "https://github.com/mcleland147/chantiers360",
+      "branch": "procura/approval-eligibility-v1",
+      "commit": "d6c0287fbd433fe82faf53ea1a794a8831eaedb2",
+      "path": "procura/approval-eligibility/src/evaluateApprovalEligibility.ts",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": "9e917493fad1a8ba4d330f0a32999005af585f84de1f455d44ad12d45c988618",
+      "absenceReason": null
+    },
+    {
+      "kind": "test",
+      "role": "approval-eligibility-unit-tests",
+      "attemptId": "efx_4b0c0345-6836-48a7-97f0-b7842a306b76",
+      "repository": "https://github.com/mcleland147/chantiers360",
+      "branch": "procura/approval-eligibility-v1",
+      "commit": "d6c0287fbd433fe82faf53ea1a794a8831eaedb2",
+      "path": "procura/approval-eligibility/tests/evaluateApprovalEligibility.test.ts",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": null,
+      "absenceReason": null
+    },
+    {
+      "kind": "documentation",
+      "role": "module-readme",
+      "attemptId": "efx_4b0c0345-6836-48a7-97f0-b7842a306b76",
+      "repository": "https://github.com/mcleland147/chantiers360",
+      "branch": "procura/approval-eligibility-v1",
+      "commit": "d6c0287fbd433fe82faf53ea1a794a8831eaedb2",
+      "path": "procura/approval-eligibility/README.md",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": "4e0f24423004d84bbefcc8dea63a10bffd8279f8957fa426f5a528c6f52825cd",
+      "absenceReason": null
+    },
+    {
+      "kind": "report",
+      "role": "review-handoff",
+      "attemptId": "efx_4b0c0345-6836-48a7-97f0-b7842a306b76",
+      "repository": "https://github.com/mcleland147/chantiers360",
+      "branch": "procura/approval-eligibility-v1",
+      "commit": null,
+      "path": "procura/approval-eligibility/REVIEW-HANDOFF.md",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": null,
+      "absenceReason": "Commit du handoff distinct du workSha ; SHA obtenu via git log sur REVIEW-HANDOFF.md (non auto-référencé dans ce manifeste pour l’entrée manifeste)."
+    },
+    {
+      "kind": "manifest",
+      "role": "collection-manifest",
+      "attemptId": "efx_4b0c0345-6836-48a7-97f0-b7842a306b76",
+      "repository": "https://github.com/mcleland147/chantiers360",
+      "branch": "procura/approval-eligibility-v1",
+      "commit": null,
+      "path": "procura/approval-eligibility/collection-manifest.json",
+      "nativeRef": null,
+      "availability": "published",
+      "contentFingerprint": null,
+      "absenceReason": "Le manifeste ne référence pas le SHA du commit qui le contient (obligation contrat)."
+    }
+  ]
+}
