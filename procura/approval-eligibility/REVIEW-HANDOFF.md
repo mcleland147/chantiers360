@@ -1,146 +1,158 @@
-# Review Handoff — Procura approval-eligibility (tranche 1)
+# Review Handoff — Procura approval-eligibility (multi-candidats)
 
 ## Identification
 
 - **projectId** : `proj_5b3c6334-f42a-44cd-b157-17e50ca04256`
 - **interventionId** : `riv_f592bd8e-e539-4aea-82ac-68b0b88b842d`
-- **contractId** : `tctr_1a22778c-a73b-43b8-9376-cab07dca1867`
-- **contractVersion** : `3`
-- **contractFingerprint** : `29ae888a8bc8c56f1efc8f812544f43345e97aa4d1f59b180a1435fc5721c93a`
-- **attemptId** : `efx_4b0c0345-6836-48a7-97f0-b7842a306b76`
-- **sdkRunId** : non applicable / non fourni par Studio
+- **contractId** : `tctr_d95b5dd0-beeb-4aff-bf5a-ea14b0b9a839`
+- **contractVersion** : `1`
+- **contractFingerprint** : `0c04bfcb7b27087c1411b604ddcc0c6b41f741d7eee6d10781878ec9bf77fda4`
+- **attemptId** : `efx_9ef1f9c5-2619-42aa-be91-48816bf7c267`
+- **sdkRunId** : non fourni par Studio
 - **repository** : `https://github.com/mcleland147/chantiers360`
 
 ## Objectif et périmètre autorisé
 
-Première tranche Procura : composant autonome et testable évaluant l’éligibilité d’une personne à une **étape explicite** de validation d’achat, exclusivement sous `procura/approval-eligibility/`, sans modifier Chantiers360 ni fichiers hors périmètre.
+Étendre le module existant sous `procura/approval-eligibility/` pour évaluer **indépendamment** plusieurs approbateurs potentiels sur une **même étape explicite** et un **même contexte d'achat**, en réutilisant `evaluateApprovalEligibility`, sans sélection, classement ou recommandation automatique. Aucun changement hors périmètre, application, PR, fusion ni déploiement.
 
 ## Sources consultées
 
 | Source | Couverture |
 |--------|------------|
-| Contrat technique v3 (empreinte ci-dessus) | intégral |
-| `README.md` @ `main` | consultation locale au clone |
-| `package.json` @ `main` | consultation locale au clone |
-| Documents D4 partiels cités dans le contrat | non relus (règles suffisantes dans le contrat) |
+| Contrat technique v1 (empreinte ci-dessus) | intégral (transmission Studio) |
+| `procura/approval-eligibility/README.md` @ `448529402dfb239ca0863bd4c68767343924d9b2` | relu en local |
+| `src/evaluateApprovalEligibility.ts`, `src/types.ts`, `src/index.ts` | relus en local |
+| `tests/evaluateApprovalEligibility.test.ts` | relu en local |
+| `package.json` | relu en local |
+| REVIEW-HANDOFF tranche 1 (partiel historique) | contexte uniquement |
+| Règles D4 citées dans le contrat | non relues (règles reprises dans le contrat et le code existant) |
 
 ## Travaux réalisés
 
-- Module TypeScript isolé `evaluateApprovalEligibility` avec types explicites.
-- Tests Vitest (15 scénarios) : auto-approbation, DSI présente/absente, suppléance, données insuffisantes.
-- Documentation locale `README.md` (interface, règles, contradiction DSI/1 000 €, commandes).
-- Branche dédiée depuis `main`, commit de code, handoff et manifeste.
+- Nouvelle fonction `evaluateMultipleApprovalEligibility` déléguant à l'évaluateur unitaire pour chaque candidat.
+- Types `ApprovalCandidateInput`, `MultipleApprovalEligibilityInput`, `CandidateApprovalEvaluation`, `MultipleApprovalEligibilityResult`.
+- Export public via `src/index.ts`.
+- Tests Vitest dédiés (10 scénarios) : association, ordre d'entrée, indépendance, absence de champs de sélection, protections DSI / auto-approbation / données manquantes.
+- Documentation `README.md` mise à jour (interface multi-candidats, limites).
+- Branche dédiée `procura/approval-eligibility-multi-candidate` depuis la base observée ; commit de code `f3f6ba4fa562ba34ab15c1c4272b8f197d8e377a`.
 
 ## Travaux non réalisés
 
-- Intégration application, API, persistance, workflow complet.
-- PR, fusion, déploiement, push sur `main`.
-- Seuils financiers 1 000 € / 5 000 € et ordre de circuit non figés.
-- Résolution de la contradiction historique DSI &lt; 1 000 €.
+- Intégration application, API réseau, persistance, workflow complet.
+- PR, fusion, déploiement, push sur `main` ou `procura/approval-eligibility-v1`.
+- Sélection ou classement automatique d'un approbateur.
+- Résolution de la contradiction historique DSI &lt; 1 000 € (signalée inchangée via `openPoints` de l'évaluateur unitaire).
+- Seuils financiers et ordre de circuit non figés.
 
 ## Inventaire des fichiers
 
-Créations sous `procura/approval-eligibility/` :
+Modifications et créations **uniquement** sous `procura/approval-eligibility/` :
 
-| Fichier | Rôle |
-|---------|------|
-| `.gitignore` | Exclut `node_modules/`, `dist/` |
-| `package.json`, `package-lock.json` | Module npm isolé |
-| `tsconfig.json`, `vitest.config.ts` | Build et tests |
-| `src/types.ts`, `constants.ts`, `evaluateApprovalEligibility.ts`, `index.ts` | Logique métier |
-| `tests/evaluateApprovalEligibility.test.ts` | Tests automatisés |
-| `README.md` | Documentation |
-| `REVIEW-HANDOFF.md` | Ce document |
-| `collection-manifest.json` | Manifeste sfia.cursor.collection-manifest v1 |
+| Fichier | Action |
+|---------|--------|
+| `src/evaluateMultipleApprovalEligibility.ts` | création |
+| `src/types.ts` | modification (types multi-candidats) |
+| `src/index.ts` | modification (exports) |
+| `tests/evaluateMultipleApprovalEligibility.test.ts` | création |
+| `README.md` | modification |
+| `REVIEW-HANDOFF.md` | remplacement (ce document, tentative multi-candidats) |
+| `collection-manifest.json` | remplacement (manifeste tentative courante) |
 
-Aucun fichier modifié hors ce répertoire.
+Fichiers inchangés fonctionnellement : `src/evaluateApprovalEligibility.ts`, `src/constants.ts`, `tests/evaluateApprovalEligibility.test.ts`.
+
+Aucun fichier modifié hors `procura/approval-eligibility/`.
 
 ## Contenus ou références immuables
 
-- Empreinte contrat : `29ae888a8bc8c56f1efc8f812544f43345e97aa4d1f59b180a1435fc5721c93a`
-- SHA de base `main` observé au démarrage : `8c398c494dd918272aab5b2653777c6c21d2e76e`
+- Empreinte contrat : `0c04bfcb7b27087c1411b604ddcc0c6b41f741d7eee6d10781878ec9bf77fda4`
+- SHA de base observé au démarrage (`procura/approval-eligibility-v1`) : `448529402dfb239ca0863bd4c68767343924d9b2`
+- SHA de travail (commit code, hors handoff/manifeste) : `f3f6ba4fa562ba34ab15c1c4272b8f197d8e377a`
 
 ## Diffs et sections modifiées
 
-Ajouts uniquement ; pas de modification de l’existant hors `procura/approval-eligibility/`.
+- **evaluateMultipleApprovalEligibility.ts** : boucle sur `candidates`, appels unitaires, sortie `{ evaluations }` uniquement.
+- **types.ts** : contrats multi-candidats documentés (pas de champ de recommandation).
+- **index.ts** : export de la nouvelle fonction et des types.
+- **README.md** : sections interface, entrées multi-candidats, hypothèses/limites, liste des fichiers.
+
+L'évaluateur unitaire `evaluateApprovalEligibility.ts` n'a pas été modifié.
 
 ## Commandes et vérifications
 
 ```bash
 cd procura/approval-eligibility
-npm install --include=dev
 npm test
 npm run build
 ```
 
+Base Git vérifiée au démarrage :
+
+```bash
+git rev-parse HEAD   # sur procura/approval-eligibility-v1 → 448529402dfb239ca0863bd4c68767343924d9b2
+git checkout -b procura/approval-eligibility-multi-candidate
+```
+
 ## Tests
 
-**Exécutés** (2026-12-09, Vitest 3.2.7) :
+**Exécutés** (2026-12-11, Vitest 3.2.7, environnement local) :
 
 ```
-Test Files  1 passed (1)
-Tests       15 passed (15)
+ ✓ tests/evaluateMultipleApprovalEligibility.test.ts (10 tests)
+ ✓ tests/evaluateApprovalEligibility.test.ts (15 tests)
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
 ```
 
-**Échecs** : aucun.
+**Échoués** : aucun.
 
-**Scénarios non exécutés** : tests E2E Chantiers360 (hors périmètre) ; pas de tests de charge.
-
-Couverture métier :
-
-- Auto-approbation (directe et suppléance déclarée)
-- DSI présente / absente pour achat informatique ; nature IT inconnue
-- Suppléance : trois conditions vraies, chaque condition fausse, condition `null`
-- Étape absente du circuit, approbateur manquant, mauvais approbateur, identifiant vide
-- Résultats toujours motivés (`reasons` non vide)
+**Non exécutés** : aucun test additionnel hors `npm test` ; pas de tests e2e (hors périmètre).
 
 ## Preuves
 
-- Sortie `npm test` ci-dessus (locale, reproductible).
-- Liste `git diff --name-only main...HEAD` confinée au périmètre.
+- Sortie Vitest ci-dessus (session locale Cursor).
+- `npm run build` (tsc) : succès, exit code 0.
+- `git log -1 --oneline` sur commit code : `f3f6ba4 feat(procura): évaluer plusieurs candidats pour une même étape`
 
 ## Productions externes
 
-Aucune. Références natives GitHub uniquement.
+Non applicable (livraison Git uniquement sous périmètre).
 
 ## Écarts
 
-- `npm install` sans `--include=dev` n’installait pas Vitest (npm 11) ; commande documentée avec `--include=dev`.
-- Audit npm signale 3 vulnérabilités sur dépendances de dev du module isolé (non corrigées dans cette tranche).
+- Le handoff remplace le document de la tranche 1 dans le même chemin (`REVIEW-HANDOFF.md`) pour refléter la tentative courante ; l'historique Git conserve la version tranche 1 sur la branche base.
+- Contradiction DSI &lt; 1 000 € : toujours exposée via `OPEN_POINT_DSI_THRESHOLD_CONTRADICTION`, non arbitrée.
 
 ## Blocages, réserves et risques
 
-- **Réserve** : contradiction historique DSI sous 1 000 € signalée dans `openPoints`, non résolue.
-- **Risque** : appelants doivent fournir `stepRole: DSI_VALIDATION` explicitement ; pas de inférence.
-- **Blocage** : aucun persistant pour la mission.
+- **Réserve** : l'ordre de `evaluations` peut être interprété à tort comme un classement ; la documentation précise qu'il suit uniquement l'ordre d'entrée.
+- **Risque** : interprétation métier d'une liste de `AUTHORIZE` comme recommandation — mitigé par l'absence de champ de sélection et par la documentation.
+- Aucun blocage d'exécution constaté pour cette tentative.
 
 ## Dette et condition de sortie
 
-- Intégration future hors tranche 1.
-- Condition de sortie tranche 1 : module testable, documenté, publié sur branche dédiée.
+- Intégration applicative et choix humain de l'approbateur restent hors module.
+- Condition de sortie atteinte pour le contrat : extension testée, documentée, confinée au répertoire, évaluateur unitaire préservé.
 
 ## Informations Git
 
 | Élément | Valeur |
 |---------|--------|
-| **baseRef** | `main` |
-| **baseSha** | `8c398c494dd918272aab5b2653777c6c21d2e76e` |
-| **branchUsed** | `procura/approval-eligibility-v1` |
-| **workSha** | `d6c0287fbd433fe82faf53ea1a794a8831eaedb2` (commit code + tests + README) |
-| **handoffCommitSha** | SHA du commit ajoutant ce fichier et `collection-manifest.json` — obtenir via `git log -1 --format=%H -- procura/approval-eligibility/REVIEW-HANDOFF.md` sur la branche publiée |
-| **État push** | documenté dans le rapport SDK après tentative de push |
+| Dépôt | `https://github.com/mcleland147/chantiers360` |
+| Base | `procura/approval-eligibility-v1` @ `448529402dfb239ca0863bd4c68767343924d9b2` |
+| Branche de travail | `procura/approval-eligibility-multi-candidate` |
+| Commit code (workSha) | `f3f6ba4fa562ba34ab15c1c4272b8f197d8e377a` |
+| Commit handoff/manifeste | voir `git log -1` sur ce fichier après commit dédié |
+| Push | à constater après `git push` (voir rapport SDK) |
 
-Commits :
-
-1. `d6c0287fbd433fe82faf53ea1a794a8831eaedb2` — implémentation et tests
-2. (commit handoff + manifeste — voir `handoffCommitSha` ci-dessus)
+Aucun push sur `main` ni sur la branche base ; aucune PR ni fusion.
 
 ## Verdict déclaré et limites
 
-**Verdict** : tranche 1 réalisée dans le périmètre — composant autonome, tests verts, documentation et restitution présentes.
+**Verdict** : mission réalisée dans le périmètre — évaluations multi-candidats indépendantes, sans sélection automatique, tests et documentation à jour.
 
-**Limites** : pas d’intégration ; convention d’entrée DSI ; SHA handoff distinct du SHA de travail code.
+**Limites** : preuves de push dépendent du remote effectif ; empreintes de contenu calculées localement ; pas de relecture indépendante des sources D4.
 
 ## Référence du manifeste
 
-`procura/approval-eligibility/collection-manifest.json` (schéma `sfia.cursor.collection-manifest` v1).
+`procura/approval-eligibility/collection-manifest.json` (schéma `sfia.cursor.collection-manifest` v1), commit distinct du `workSha` — SHA consigné dans le dépôt Git sans auto-référence du manifeste sur son propre commit.
