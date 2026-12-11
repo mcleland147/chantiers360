@@ -4,7 +4,9 @@ Module autonome (tranche 1) : évalue si une **personne** peut agir à une **ét
 
 ## Interface
 
-Point d'entrée : `evaluateApprovalEligibility(input)` → `{ outcome, reasons, openPoints }`.
+Point d'entrée unitaire : `evaluateApprovalEligibility(input)` → `{ outcome, reasons, openPoints }`.
+
+Point d'entrée multi-candidats : `evaluateMultipleApprovalEligibility(input)` → `{ evaluations }`, où chaque élément associe un `evaluatorPersonId` au `result` de l'évaluateur unitaire pour **la même** `targetStep`, `purchaseRequest` et `circuitSteps`. Les candidats sont évalués **indépendamment** ; l'ordre de `evaluations` suit uniquement l'ordre de `candidates` (pas un classement). **Aucune** sélection, recommandation ou départage automatique n'est produit — le choix de l'approbateur reste humain.
 
 - **outcome** : `AUTHORIZE` | `REFUSE` | `CANNOT_CONCLUDE`
 - **reasons** : motifs explicites
@@ -20,6 +22,13 @@ Point d'entrée : `evaluateApprovalEligibility(input)` → `{ outcome, reasons, 
 | `purchaseRequest.isInformationTechnologyPurchase` | `true` / `false` / `null` si inconnu |
 | `circuitSteps` | Liste des étapes **fournies** (pas de déduction de circuit) |
 | `substitute` | Contexte de suppléance (conditions booléennes explicites) |
+
+### Entrées multi-candidats
+
+| Champ | Rôle |
+|-------|------|
+| `targetStep`, `purchaseRequest`, `circuitSteps` | Contexte partagé (identique à l'évaluateur unitaire) |
+| `candidates` | Liste de `{ evaluatorPersonId, substitute? }` — un appel à l'évaluateur unitaire par entrée |
 
 Les étapes DSI sont reconnues par `stepRole: "DSI_VALIDATION"` (convention d'entrée documentée, non figée comme ordre de circuit).
 
@@ -40,7 +49,8 @@ Le texte exact est exposé via la constante `OPEN_POINT_DSI_THRESHOLD_CONTRADICT
 ## Hypothèses et limites
 
 - Identifiants personne opaque (chaînes) ; pas de annuaire RH.
-- Une seule étape cible par appel ; pas de workflow complet.
+- Une seule étape cible par appel (unitaire ou multi-candidats) ; pas de workflow complet.
+- Le mode multi-candidats ne choisit pas l'approbateur ; il restitue des évaluations parallèles motivées.
 - `stepRole` libre sauf convention documentée pour DSI.
 - Pas de vérification de signature, d'horodatage ni de completude du circuit métier global.
 
@@ -55,6 +65,8 @@ npm run build
 
 ## Fichiers
 
-- `src/evaluateApprovalEligibility.ts` — logique métier
+- `src/evaluateApprovalEligibility.ts` — logique métier (évaluation unitaire)
+- `src/evaluateMultipleApprovalEligibility.ts` — agrégation multi-candidats (réutilise l'unitaire)
 - `src/types.ts` — contrats TypeScript
-- `tests/evaluateApprovalEligibility.test.ts` — tests Vitest
+- `tests/evaluateApprovalEligibility.test.ts` — tests Vitest (unitaire)
+- `tests/evaluateMultipleApprovalEligibility.test.ts` — tests Vitest (multi-candidats)

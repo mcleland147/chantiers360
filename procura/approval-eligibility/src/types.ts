@@ -53,3 +53,34 @@ export interface ApprovalEligibilityResult {
   /** Points non arbitrés ou réserves documentées (contradiction DSI < 1 000 €, etc.). */
   openPoints: string[];
 }
+
+/** Candidat approbateur potentiel pour une évaluation multi-candidats (même étape et contexte). */
+export interface ApprovalCandidateInput {
+  evaluatorPersonId: string;
+  substitute?: SubstituteContext;
+}
+
+/**
+ * Entrée partagée pour évaluer plusieurs candidats sur une même étape explicite.
+ * Aucun classement ni sélection n'est produit en sortie.
+ */
+export interface MultipleApprovalEligibilityInput {
+  targetStep: TargetApprovalStep;
+  purchaseRequest: PurchaseRequestContext;
+  circuitSteps: CircuitStepInput[];
+  candidates: ApprovalCandidateInput[];
+}
+
+/** Évaluation d'un candidat, clairement associée à son identifiant. */
+export interface CandidateApprovalEvaluation {
+  evaluatorPersonId: string;
+  result: ApprovalEligibilityResult;
+}
+
+/**
+ * Résultat multi-candidats : une évaluation motivée par candidat, dans l'ordre d'entrée uniquement
+ * (pas un ordre de préférence ni une recommandation).
+ */
+export interface MultipleApprovalEligibilityResult {
+  evaluations: CandidateApprovalEvaluation[];
+}
